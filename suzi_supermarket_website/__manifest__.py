@@ -1,11 +1,11 @@
 {
     'name': "Suzi's Supermarket Website",
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Website/Theme',
     'summary': "Suzi's Valsayn branding with native Odoo navigation and eCommerce",
     'author': 'Spxcorp Limited',
     'license': 'LGPL-3',
-    'depends': ['website_sale', 'website_mass_mailing'],
+    'depends': ['website_sale', 'website_mass_mailing', 'point_of_sale'],
     'data': [
         'views/settings.xml',
         'views/layout.xml',
@@ -14,6 +14,7 @@
         'data/setup.xml',
     ],
     'assets': {
+        'point_of_sale._assets_pos': ['suzi_supermarket_website/static/src/pos/qz_signing.js'],
         'web.assets_frontend': [
             'suzi_supermarket_website/static/src/css/suzi.css',
             'suzi_supermarket_website/static/src/js/carousels.js',

@@ -5,6 +5,7 @@ import { Dialog } from "@web/core/dialog/dialog";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { loadJS } from "@web/core/assets";
 import { browser } from "@web/core/browser/browser";
+import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
 import { Navbar } from "@point_of_sale/app/components/navbar/navbar";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
@@ -20,6 +21,8 @@ function getBridge() {
             if (!window.qz?.websocket || !window.qz?.print) {
                 throw new Error("The QZ printer client could not load. Refresh POS and try again.");
             }
+            const configureSigning = registry.category("suzi_drawer").get("configureSigning", null);
+            if (configureSigning) configureSigning(window.qz);
             return new DrawerBridge(window.qz);
         })().catch((error) => {
             bridgePromise = null;

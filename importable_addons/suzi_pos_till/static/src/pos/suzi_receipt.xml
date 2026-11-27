@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="suzi_pos_till.ThermalHeader" t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//img[hasclass('pos-receipt-logo')]" position="replace">
+            <img src="/suzi_pos_till/static/img/suzi_thermal.png" alt="Suzi's Supermarket" class="pos-receipt-logo"
+                 style="display:block;width:54mm;max-width:100%;height:auto;margin:0 auto;image-rendering:pixelated"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cashier')]" position="before">
+            <div class="text-center fw-bold">Tel: <t t-esc="order.company.phone || '377-7711'"/></div>
+        </xpath>
+    </t>
+    <t t-name="suzi_pos_till.ThermalFooter" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-receipt-qr')]" position="replace"/>
+        <xpath expr="//div[hasclass('footer-powered-by')]" position="replace"/>
+        <xpath expr="//div[@t-if='company.phone']" position="replace"/>
+    </t>
+</templates>
