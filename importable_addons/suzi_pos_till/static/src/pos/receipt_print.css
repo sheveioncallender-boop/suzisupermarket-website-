@@ -1,0 +1,10 @@
+/* Remove the print-page inset and receipt origin offset above the first line. */
+@media print {
+    @page {
+        margin-top: 0;
+        padding-top: 0;
+    }
+    .render-container-parent > .render-container {
+        top: 0 !important;
+    }
+}
