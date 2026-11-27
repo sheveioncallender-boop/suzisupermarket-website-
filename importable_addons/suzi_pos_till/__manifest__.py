@@ -1,7 +1,7 @@
 {
     'name': "Suzi's Supermarket POS Till",
     'summary': 'Full product names, selling prices and a QZ Tray cash drawer button',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
     'category': 'Sales/Point of Sale',
     'author': 'Spxcorp Limited',
     'license': 'LGPL-3',
