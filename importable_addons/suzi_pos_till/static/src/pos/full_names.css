@@ -1,0 +1,33 @@
+/* Let cards grow with their labels, including image-free cards.
+   Scope to the product grid so receipts and order lines retain
+   their native layout. */
+.pos .product-list .product .product-content {
+    height: auto !important;
+    min-width: 0;
+    flex: 1 0 auto;
+    padding-bottom: .5rem;
+}
+.pos .product-list .product .product-name {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+}
+.pos .product-list .product .product-content:has(.product-cart-qty) {
+    padding-bottom: 2rem;
+}
+
+.pos .product-list .product .product-content {
+    flex-direction: column;
+}
+.pos .product-list .product .suzi-unit-price {
+    display: block;
+    margin-top: .25rem;
+    font-variant-numeric: tabular-nums;
+}
